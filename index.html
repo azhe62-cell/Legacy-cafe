@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Legacy Fast Food & Juice Bar — Jamshoro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --blue: #1A6BCC; --blue-dark: #0D4A99; --blue-mid: #2680E8;
+    --cyan: #00C2FF; --cyan-soft: #7DD3FC;
+    --navy: #040D1A; --navy-mid: #071526; --navy-light: #0A1F38;
+    --cream: #E8F4FF; --gold: #F0C060;
+    --card-bg: rgba(255,255,255,0.03); --border: rgba(0,194,255,0.1);
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', sans-serif; background: var(--navy); color: #C8DDEF; overflow-x: hidden; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.1rem 4rem;
+    backdrop-filter: blur(24px);
+    background: rgba(4,13,26,0.85);
+    border-bottom: 1px solid var(--border);
+    transition: all 0.3s;
+  }
+  .nav-logo { font-family: 'Syne', sans-serif; font-size: 1.15rem; font-weight: 800; color: var(--cream); }
+  .nav-logo span { color: var(--cyan); }
+  .nav-links { display: flex; gap: 2.2rem; list-style: none; }
+  .nav-links a { text-decoration: none; color: #6090B8; font-size: 0.82rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--cyan); }
+  .nav-cta { background: linear-gradient(135deg, var(--blue), var(--blue-dark)); color: white; padding: 0.6rem 1.4rem; border-radius: 2rem; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; cursor: pointer; border: none; transition: all 0.2s; box-shadow: 0 4px 20px rgba(26,107,204,0.3); }
+  .nav-cta:hover { transform: translateY(-1px); box-shadow: 0 8px 30px rgba(26,107,204,0.5); }
+
+  /* HERO */
+  #hero { min-height: 100vh; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+  #hero-canvas { position: absolute; inset: 0; z-index: 0; }
+  .hero-content { position: relative; z-index: 2; text-align: center; padding: 0 2rem; }
+  .hero-badge { display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(0,194,255,0.08); border: 1px solid rgba(0,194,255,0.2); border-radius: 2rem; padding: 0.4rem 1rem; font-size: 0.75rem; color: var(--cyan-soft); margin-bottom: 1.8rem; opacity: 0; animation: fadeUp 0.8s 0.2s forwards; }
+  .hero-title { font-family: 'Syne', sans-serif; font-size: clamp(3rem, 9vw, 7.5rem); line-height: 0.95; font-weight: 800; letter-spacing: -0.03em; color: var(--cream); margin-bottom: 0.5rem; opacity: 0; animation: fadeUp 0.8s 0.4s forwards; }
+  .hero-title .highlight { background: linear-gradient(135deg, var(--blue-mid), var(--cyan)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .hero-title .line2 { font-style: italic; font-weight: 400; color: #4A7AA0; font-size: 0.52em; display: block; letter-spacing: 0.02em; margin-top: 0.4rem; }
+  .hero-desc { font-size: 1rem; color: #4A7090; max-width: 440px; margin: 1.5rem auto 2.5rem; line-height: 1.8; opacity: 0; animation: fadeUp 0.8s 0.6s forwards; }
+  .hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; opacity: 0; animation: fadeUp 0.8s 0.8s forwards; }
+  .btn-primary { background: linear-gradient(135deg, var(--blue), var(--blue-dark)); color: white; padding: 0.9rem 2.2rem; border-radius: 3rem; font-size: 0.9rem; font-weight: 600; cursor: pointer; border: none; letter-spacing: 0.04em; transition: all 0.2s; text-decoration: none; display: inline-block; box-shadow: 0 6px 25px rgba(26,107,204,0.35); }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 35px rgba(26,107,204,0.55); }
+  .btn-outline { background: transparent; color: var(--cream); padding: 0.9rem 2.2rem; border-radius: 3rem; font-size: 0.9rem; font-weight: 500; cursor: pointer; border: 1px solid rgba(0,194,255,0.25); letter-spacing: 0.04em; transition: all 0.2s; text-decoration: none; display: inline-block; }
+  .btn-outline:hover { border-color: var(--cyan); color: var(--cyan); transform: translateY(-2px); }
+
+  /* HERO FOOD STRIP */
+  .hero-food-strip { position: absolute; bottom: 0; left: 0; right: 0; z-index: 1; display: flex; height: 220px; overflow: hidden; }
+  .hero-food-img { flex: 1; position: relative; overflow: hidden; }
+  .hero-food-img img { width: 100%; height: 100%; object-fit: cover; opacity: 0.35; filter: saturate(1.2) brightness(0.7); transition: opacity 0.3s; }
+  .hero-food-img:hover img { opacity: 0.55; }
+  .hero-food-img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, var(--navy) 30%, transparent 100%); }
+
+  /* HERO STATS */
+  .hero-stats { position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%); z-index: 3; display: flex; gap: 3rem; opacity: 0; animation: fadeUp 0.8s 1.1s forwards; }
+  .stat { text-align: center; }
+  .stat-num { font-family: 'Syne', sans-serif; font-size: 1.8rem; font-weight: 800; color: var(--cream); line-height: 1; }
+  .stat-num span { color: var(--cyan); }
+  .stat-label { font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: #304860; margin-top: 0.25rem; }
+  .stat-divider { width: 1px; background: rgba(0,194,255,0.12); align-self: stretch; }
+
+  /* TICKER */
+  .ticker { background: linear-gradient(90deg, var(--blue-dark), var(--blue), var(--blue-dark)); padding: 0.7rem 0; overflow: hidden; }
+  .ticker-track { display: inline-flex; gap: 4rem; animation: ticker 22s linear infinite; white-space: nowrap; }
+  .ticker-item { font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 600; color: rgba(255,255,255,0.85); flex-shrink: 0; }
+  @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* SECTION */
+  section { padding: 7rem 4rem; max-width: 1200px; margin: 0 auto; }
+  .section-eyebrow { font-size: 0.68rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--cyan); margin-bottom: 1rem; }
+  .section-title { font-family: 'Syne', sans-serif; font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 800; line-height: 1.05; color: var(--cream); margin-bottom: 1.5rem; letter-spacing: -0.02em; }
+  .section-title .accent { color: var(--cyan); }
+
+  /* PHOTO GALLERY STRIP */
+  .gallery-strip { display: grid; grid-template-columns: 2fr 1fr 1fr; grid-template-rows: 260px 260px; gap: 0.6rem; margin-top: 3rem; border-radius: 1.2rem; overflow: hidden; }
+  .gallery-item { position: relative; overflow: hidden; cursor: pointer; }
+  .gallery-item.tall { grid-row: span 2; }
+  .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease, filter 0.3s ease; filter: brightness(0.85) saturate(1.1); }
+  .gallery-item:hover img { transform: scale(1.06); filter: brightness(1) saturate(1.3); }
+  .gallery-item-label { position: absolute; bottom: 0; left: 0; right: 0; padding: 1rem 1.2rem; background: linear-gradient(to top, rgba(4,13,26,0.9) 0%, transparent 100%); font-family: 'Syne', sans-serif; font-size: 0.85rem; font-weight: 700; color: var(--cream); letter-spacing: 0.02em; }
+
+  /* ABOUT */
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin-top: 3rem; align-items: start; }
+  .about-text p { font-size: 1rem; line-height: 1.85; color: #4A7090; margin-bottom: 1.5rem; }
+  .about-text p strong { color: #8AB8D8; font-weight: 500; }
+  .info-badges { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 1.5rem; }
+  .badge { padding: 0.45rem 1rem; border-radius: 2rem; font-size: 0.75rem; font-weight: 500; border: 1px solid rgba(0,194,255,0.2); color: var(--cyan-soft); background: rgba(0,194,255,0.06); }
+  .features-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .feat-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 1.2rem; padding: 1.5rem; transition: all 0.4s ease; position: relative; overflow: hidden; cursor: default; }
+  .feat-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--blue), var(--cyan)); transform: scaleX(0); transform-origin: left; transition: transform 0.4s ease; }
+  .feat-card:hover { border-color: rgba(0,194,255,0.3); background: rgba(0,194,255,0.04); transform: translateY(-5px); }
+  .feat-card:hover::before { transform: scaleX(1); }
+  .feat-icon { font-size: 1.8rem; margin-bottom: 0.8rem; }
+  .feat-card h3 { font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 700; color: var(--cream); margin-bottom: 0.4rem; }
+  .feat-card p { font-size: 0.84rem; color: #3A6080; line-height: 1.65; }
+
+  /* MENU */
+  .menu-wrapper { background: var(--navy-light); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 7rem 0; }
+  .menu-inner { max-width: 1200px; margin: 0 auto; padding: 0 4rem; }
+  .menu-tabs { display: flex; gap: 0.5rem; margin: 2rem 0 2.5rem; flex-wrap: wrap; }
+  .menu-tab { padding: 0.5rem 1.3rem; border-radius: 2rem; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.06em; cursor: pointer; border: 1px solid rgba(0,194,255,0.15); color: #3A6080; background: transparent; transition: all 0.2s; text-transform: uppercase; font-family: 'Syne', sans-serif; }
+  .menu-tab.active, .menu-tab:hover { background: linear-gradient(135deg, var(--blue), var(--blue-dark)); border-color: var(--blue); color: white; box-shadow: 0 4px 15px rgba(26,107,204,0.3); }
+  .menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.2rem; }
+  .menu-section { display: none; }
+  .menu-section.active { display: grid; }
+
+  /* MENU CARD WITH PHOTO */
+  .menu-card { border: 1px solid var(--border); border-radius: 1.2rem; background: var(--card-bg); transition: all 0.3s ease; overflow: hidden; }
+  .menu-card:hover { border-color: rgba(0,194,255,0.3); transform: translateY(-5px); box-shadow: 0 20px 50px rgba(0,5,20,0.5); }
+  .menu-card-img { position: relative; height: 180px; overflow: hidden; }
+  .menu-card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; filter: brightness(0.9) saturate(1.15); }
+  .menu-card:hover .menu-card-img img { transform: scale(1.08); }
+  .menu-card-img-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(4,13,26,0.7) 0%, transparent 60%); }
+  .menu-card-body { padding: 1.2rem; }
+  .menu-name { font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 700; color: var(--cream); margin-bottom: 0.3rem; letter-spacing: -0.01em; }
+  .menu-desc { font-size: 0.8rem; color: #3A5870; line-height: 1.6; margin-bottom: 0.8rem; }
+  .menu-footer { display: flex; align-items: center; justify-content: space-between; }
+  .menu-price { font-size: 0.9rem; font-weight: 700; color: var(--cyan); }
+  .menu-tag { font-size: 0.6rem; font-weight: 700; background: rgba(26,107,204,0.2); color: var(--cyan-soft); padding: 0.2rem 0.6rem; border-radius: 1rem; text-transform: uppercase; letter-spacing: 0.05em; }
+
+  /* JUICE SECTION SPECIAL */
+  .juice-section { padding: 6rem 4rem; max-width: 1200px; margin: 0 auto; }
+  .juice-hero-img { width: 100%; height: 380px; object-fit: cover; border-radius: 1.5rem; filter: brightness(0.75) saturate(1.3); margin-bottom: 2.5rem; display: block; }
+  .juice-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; }
+  .juice-card { border-radius: 1.2rem; overflow: hidden; border: 1px solid var(--border); background: var(--card-bg); transition: all 0.3s; cursor: pointer; }
+  .juice-card:hover { transform: translateY(-5px) scale(1.02); border-color: rgba(0,194,255,0.3); box-shadow: 0 15px 40px rgba(0,5,20,0.5); }
+  .juice-card-img { height: 160px; overflow: hidden; }
+  .juice-card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; filter: saturate(1.3) brightness(0.9); }
+  .juice-card:hover .juice-card-img img { transform: scale(1.1); }
+  .juice-card-info { padding: 1rem; }
+  .juice-card-name { font-family: 'Syne', sans-serif; font-size: 0.9rem; font-weight: 700; color: var(--cream); margin-bottom: 0.2rem; }
+  .juice-card-price { font-size: 0.8rem; color: var(--cyan); font-weight: 600; }
+
+  /* REVIEWS */
+  .reviews-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.2rem; margin-top: 3rem; }
+  .review-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 1rem; padding: 1.5rem; transition: all 0.3s; }
+  .review-card:hover { border-color: rgba(0,194,255,0.25); transform: translateY(-4px); box-shadow: 0 15px 40px rgba(0,5,20,0.5); }
+  .stars { color: var(--gold); font-size: 0.9rem; margin-bottom: 0.8rem; }
+  .review-text { font-size: 0.88rem; color: #4A6880; line-height: 1.75; font-style: italic; margin-bottom: 1rem; }
+  .reviewer { font-size: 0.8rem; font-weight: 500; color: var(--cream); display: flex; align-items: center; gap: 0.6rem; }
+  .reviewer-dot { width: 30px; height: 30px; border-radius: 50%; background: linear-gradient(135deg, var(--blue), var(--blue-dark)); display: flex; align-items: center; justify-content: center; font-size: 0.72rem; font-weight: 700; color: white; flex-shrink: 0; }
+  .reviewer-date { font-size: 0.7rem; color: #2A4060; margin-top: 0.15rem; }
+
+  /* RATING */
+  .rating-overview { display: flex; align-items: center; gap: 3rem; padding: 2.5rem; background: var(--card-bg); border: 1px solid var(--border); border-radius: 1.5rem; margin-bottom: 3rem; flex-wrap: wrap; }
+  .rating-num { font-family: 'Syne', sans-serif; font-size: 5.5rem; font-weight: 800; color: var(--cream); line-height: 1; letter-spacing: -0.03em; }
+  .rating-stars { font-size: 1.3rem; color: var(--gold); margin: 0.3rem 0; }
+  .rating-count { font-size: 0.78rem; color: #2A4060; letter-spacing: 0.05em; }
+  .rating-bars { flex: 1; min-width: 200px; }
+  .bar-row { display: flex; align-items: center; gap: 0.8rem; margin-bottom: 0.7rem; }
+  .bar-label { font-size: 0.78rem; color: #3A5870; width: 12px; text-align: right; }
+  .bar-track { flex: 1; height: 5px; background: rgba(255,255,255,0.04); border-radius: 3px; overflow: hidden; }
+  .bar-fill { height: 100%; background: linear-gradient(to right, var(--blue), var(--cyan)); border-radius: 3px; width: 0%; transition: width 1.2s ease; }
+
+  /* LOCATION */
+  .location-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 1.5rem; padding: 2.5rem; display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; margin-top: 3rem; }
+  .location-info h3 { font-family: 'Syne', sans-serif; font-size: 1.6rem; font-weight: 800; color: var(--cream); margin-bottom: 1.2rem; letter-spacing: -0.02em; }
+  .location-detail { display: flex; align-items: flex-start; gap: 0.8rem; margin-bottom: 1.1rem; }
+  .loc-icon { font-size: 1.1rem; flex-shrink: 0; margin-top: 0.1rem; }
+  .location-detail p { font-size: 0.88rem; color: #3A5870; line-height: 1.65; }
+  .location-detail strong { color: #6090B0; font-weight: 500; }
+  .map-placeholder { background: linear-gradient(135deg, rgba(0,194,255,0.05), rgba(26,107,204,0.08)); border: 1px solid rgba(0,194,255,0.2); border-radius: 1.2rem; height: 280px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; cursor: pointer; transition: all 0.3s; text-decoration: none; }
+  .map-placeholder:hover { background: linear-gradient(135deg, rgba(0,194,255,0.1), rgba(26,107,204,0.15)); transform: scale(1.02); }
+  .map-pin { font-size: 2.5rem; animation: bounce 2s infinite; }
+  @keyframes bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+  .map-label { font-size: 0.85rem; color: var(--cyan-soft); font-weight: 600; letter-spacing: 0.05em; }
+  .map-addr { font-size: 0.72rem; color: #2A4060; }
+
+  /* CTA */
+  .cta-section { position: relative; overflow: hidden; }
+  .cta-bg-img { width: 100%; height: 500px; object-fit: cover; filter: brightness(0.25) saturate(0.8); position: absolute; inset: 0; }
+  .cta-content { position: relative; z-index: 2; text-align: center; padding: 8rem 4rem; }
+  .cta-title { font-family: 'Syne', sans-serif; font-size: clamp(2.5rem, 6vw, 5rem); font-weight: 800; color: var(--cream); margin-bottom: 1rem; letter-spacing: -0.03em; }
+  .cta-title .accent { color: var(--cyan); }
+  .cta-sub { font-size: 0.95rem; color: #4A7090; margin-bottom: 2.5rem; }
+
+  /* FOOTER */
+  footer { border-top: 1px solid var(--border); padding: 3rem 4rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1.5rem; }
+  .footer-logo { font-family: 'Syne', sans-serif; font-size: 1.1rem; font-weight: 800; color: var(--cream); }
+  .footer-logo span { color: var(--cyan); }
+  .footer-copy { font-size: 0.75rem; color: #1A3050; }
+  .footer-social { display: flex; gap: 1.5rem; }
+  .footer-social a { font-size: 0.72rem; color: #2A4060; text-decoration: none; letter-spacing: 0.1em; text-transform: uppercase; transition: color 0.2s; font-weight: 500; }
+  .footer-social a:hover { color: var(--cyan); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* MOBILE */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    section, .juice-section { padding: 4rem 1.5rem; }
+    .about-grid, .location-card { grid-template-columns: 1fr; }
+    .features-grid { grid-template-columns: 1fr 1fr; }
+    .menu-inner { padding: 0 1.5rem; }
+    .gallery-strip { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+    .gallery-item.tall { grid-row: span 1; }
+    .hero-food-strip { height: 140px; }
+    footer { padding: 2rem 1.5rem; flex-direction: column; text-align: center; }
+    .rating-overview { flex-direction: column; gap: 1.5rem; }
+    .hero-stats { gap: 1.5rem; }
+    .cta-content { padding: 5rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo">Legacy <span>FJ</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#juices">Juices</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#location">Find Us</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('location').scrollIntoView({behavior:'smooth'})">Visit Us</button>
+</nav>
+
+<!-- HERO -->
+<section id="hero" style="padding:0; max-width:100%; margin:0;">
+  <canvas id="hero-canvas"></canvas>
+
+  <!-- Food strip at bottom of hero -->
+  <div class="hero-food-strip">
+    <div class="hero-food-img"><img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600&q=80" alt="Burger" loading="lazy"></div>
+    <div class="hero-food-img"><img src="https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=600&q=80" alt="Juice" loading="lazy"></div>
+    <div class="hero-food-img"><img src="https://images.unsplash.com/photo-1565299507177-b0ac66763828?w=600&q=80" alt="Fries" loading="lazy"></div>
+    <div class="hero-food-img"><img src="https://images.unsplash.com/photo-1553979459-d2229ba7433b?w=600&q=80" alt="Shawarma" loading="lazy"></div>
+    <div class="hero-food-img"><img src="https://images.unsplash.com/photo-1610970881699-44a5587cabec?w=600&q=80" alt="Shake" loading="lazy"></div>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-badge">⭐ Phase II Jamshoro · Fresh & Fast</div>
+    <h1 class="hero-title">
+      <span class="highlight">Legacy</span>
+      <span class="line2">Fast Food &amp; Juice Bar</span>
+    </h1>
+    <p class="hero-desc">Bold burgers. Fresh cold-pressed juices. A new kind of dining energy in Jamshoro.</p>
+    <div class="hero-btns">
+      <a href="#menu" class="btn-primary">See Menu</a>
+      <a href="#juices" class="btn-outline">Our Juices</a>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num">3.7<span>★</span></div><div class="stat-label">Google Rating</div></div>
+    <div class="stat-divider"></div>
+    <div class="stat"><div class="stat-num">13</div><div class="stat-label">Reviews</div></div>
+    <div class="stat-divider"></div>
+    <div class="stat"><div class="stat-num">Rs<span>500</span></div><div class="stat-label">From per person</div></div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-track">
+    <span class="ticker-item">Fresh Juices ·</span><span class="ticker-item">Zinger Burger ·</span><span class="ticker-item">Phase II Jamshoro ·</span><span class="ticker-item">Cold Shakes ·</span><span class="ticker-item">Mango Lassi ·</span><span class="ticker-item">Rs 500–1,000 ·</span><span class="ticker-item">Dine In &amp; Takeaway ·</span><span class="ticker-item">Sindh University Housing Society ·</span>
+    <span class="ticker-item">Fresh Juices ·</span><span class="ticker-item">Zinger Burger ·</span><span class="ticker-item">Phase II Jamshoro ·</span><span class="ticker-item">Cold Shakes ·</span><span class="ticker-item">Mango Lassi ·</span><span class="ticker-item">Rs 500–1,000 ·</span><span class="ticker-item">Dine In &amp; Takeaway ·</span><span class="ticker-item">Sindh University Housing Society ·</span>
+  </div>
+</div>
+
+<!-- PHOTO GALLERY -->
+<section id="about" style="padding-bottom: 2rem;">
+  <div class="reveal">
+    <p class="section-eyebrow">The Experience</p>
+    <h2 class="section-title">Food that<br>earns its <span class="accent">place.</span></h2>
+  </div>
+  <div class="gallery-strip reveal" style="transition-delay:0.15s">
+    <div class="gallery-item tall">
+      <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?w=800&q=80" alt="Signature Burger" loading="lazy">
+      <div class="gallery-item-label">Signature Burgers</div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=500&q=80" alt="Fresh Juice" loading="lazy">
+      <div class="gallery-item-label">Fresh Juices</div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1565299507177-b0ac66763828?w=500&q=80" alt="Crispy Fries" loading="lazy">
+      <div class="gallery-item-label">Crispy Fries</div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1553979459-d2229ba7433b?w=500&q=80" alt="Shawarma" loading="lazy">
+      <div class="gallery-item-label">Chicken Shawarma</div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=500&q=80" alt="Loaded Burger" loading="lazy">
+      <div class="gallery-item-label">Loaded Burgers</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT TEXT -->
+<section style="padding-top: 2rem;">
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p>Located in <strong>Phase II, Sindh University Housing Society, Jamshoro</strong>, Legacy Fast Food &amp; Juice Bar brings together bold fast food and fresh cold-pressed juices under one roof.</p>
+      <p>We serve <strong>students, families, and food lovers</strong> across Jamshoro — from crispy zingers to mango lassi — crafted fresh, served with pride.</p>
+      <div class="info-badges">
+        <span class="badge">🍔 Fast Food</span>
+        <span class="badge">🥤 Juice Bar</span>
+        <span class="badge">🏠 Dine In</span>
+        <span class="badge">📦 Takeaway</span>
+        <span class="badge">📍 Phase II Jamshoro</span>
+      </div>
+    </div>
+    <div class="features-grid reveal" style="transition-delay:0.15s">
+      <div class="feat-card"><div class="feat-icon">🥤</div><h3>Fresh Juice Bar</h3><p>Cold-pressed and blended to order. No shortcuts, no pre-made.</p></div>
+      <div class="feat-card"><div class="feat-icon">🍔</div><h3>Bold Burgers</h3><p>Zingers and smash burgers built for serious flavour.</p></div>
+      <div class="feat-card"><div class="feat-icon">⚡</div><h3>Quick Service</h3><p>Fast food served fast. We respect your time.</p></div>
+      <div class="feat-card"><div class="feat-icon">💰</div><h3>Best Value</h3><p>Rs 500–1,000 per person. Great food shouldn't cost a fortune.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<div class="menu-wrapper" id="menu">
+  <div class="menu-inner">
+    <div class="reveal">
+      <p class="section-eyebrow">Our Menu</p>
+      <h2 class="section-title">Fresh, fast,<br>and <span class="accent">flavourful.</span></h2>
+    </div>
+    <div class="menu-tabs reveal" style="transition-delay:0.1s; margin-top:2rem;">
+      <button class="menu-tab active" onclick="switchTab('burgers', this)">Burgers</button>
+      <button class="menu-tab" onclick="switchTab('fastfood', this)">Fast Food</button>
+      <button class="menu-tab" onclick="switchTab('snacks', this)">Snacks</button>
+    </div>
+
+    <!-- BURGERS -->
+    <div class="menu-grid menu-section active reveal" id="tab-burgers">
+      <div class="menu-card">
+        <div class="menu-card-img"><img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=500&q=80" alt="Legacy Zinger" loading="lazy"><div class="menu-card-img-overlay"></div></div>
+        <div class="menu-card-body">
+          <div class="menu-name">Legacy Zinger</div>
+          <div class="menu-desc">Crispy fried chicken fillet with jalapeños, coleslaw, and our signature sauce in a toasted bun.</div>
+          <div class="menu-footer"><span class="menu-price">Rs 350–450</span><span class="menu-tag">Signature</span></div>
+        </div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-img"><img src="https://images.unsplash.com/photo-1550547660-d9450f859349?w=500&q=80" alt="Double Smash" loading="lazy"><div class="menu-card-img-overlay"></div></div>
+        <div class="menu-card-body">
+          <div class="menu-name">Double Smash Burger</div>
+          <div class="menu-desc">Two smashed beef patties, caramelised onions, pickles, and cheddar. Messy in the best way.</div>
+          <div class="menu-footer"><span class="menu-price">Rs 500–600</span><span class="menu-tag">Popular</span></div>
+        </div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-img"><img src="https://images.unsplash.com/photo-1586190848861-99aa4a171e90?w=500&q=80" alt="Tikka Burger" loading="lazy"><div class="menu-card-img-overlay"></div></div>
+        <div class="menu-card-body">
+          <div class="menu-name">Chicken Tikka Burger</div>
+          <div class="menu-desc">Tikka-marinated chicken breast, mint raita, sliced onion, and chilli sauce. Fusion done right.</div>
+          <div class="menu-footer"><span class="menu-price">Rs 380–480</span><span class="menu-tag">Spicy 🌶</span></div>
+        </div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-img"><img src="https://images.unsplash.com/photo-1572802419224-296b0aeee0d9?w=500&q=80" alt="Crispy Burger" loading="lazy"><div class="menu-card-img-overlay"></div></div>
+        <div class="menu-card-body">
+          <div class="menu-name">Crispy Chicken Stack</div>
+          <div class="menu-desc">Double crispy fillet, coleslaw, pickled cucumbers and house-made garlic aioli.</div>
+          <div class="menu-footer"><span class="menu-price">Rs 420–520</span><span class="menu-tag">New</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FAST FOOD -->
+    <div class="menu-grid menu-section" id="tab-fastfood">
+      <div class="menu-card">
+        <div class="menu-card-img"><img src="https://images.unsplash.com/photo-1553979459-d2229ba7433b?w=500&q=80" alt="Shawarma" loading="lazy"><div class="menu-card-img-overlay"></div></div>
+        <div class="menu-card-body">
+          <div class="menu-name">Chicken Shawarma</div>
+          <div class="menu-desc">Marinated chicken, pickled vegetables, garlic sauce, and fresh salad in warm flatbread.</div>
+          <div class="menu-footer"><span class="menu-price">Rs 280–380</span><span class="menu-tag">Popular</span></div>
+        </div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-img"><img src="https://images.unsplash.com/photo-1565299507177-b0ac66763828?w=500&q=80" alt="Fries" loading="lazy"><div class="menu-card-img-overlay"></div></div>
+        <div class="menu-card-body">
+          <div class="menu-name">Masala Fries</div>
+          <div class="menu-desc">Crispy golden fries dusted in chaat masala, served with ketchup and mint chutney.</div>
+          <div class="menu-footer"><span class="menu-price">Rs 180–250</span><span class="menu-tag">Spicy 🌶</span></div>
+        </div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-img"><img src="https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=500&q=80" alt="Sandwich" loading="lazy"><div class="menu-card-img-overlay"></div></div>
+        <div class="menu-card-body">
+          <div class="menu-name">Club Sandwich</div>
+          <div class="menu-desc">Triple-decker with chicken, egg, lettuce, tomato, and a creamy mustard spread.</div>
+          <div class="menu-footer"><span class="menu-price">Rs 320–400</span></div>
+        </div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-img"><img src="https://images.unsplash.com/photo-1562967914-608f82629710?w=500&q=80" alt="Chicken Strips" loading="lazy"><div class="menu-card-img-overlay"></div></div>
+        <div class="menu-card-body">
+          <div class="menu-name">Crispy Chicken Strips</div>
+          <div class="menu-desc">Five golden-fried chicken strips with honey mustard dip. Crunchy outside, juicy within.</div>
+          <div class="menu-footer"><span class="menu-price">Rs 350–420</span><span class="menu-tag">Best Value</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SNACKS -->
+    <div class="menu-grid menu-section" id="tab-snacks">
+      <div class="menu-card">
+        <div class="menu-card-img"><img src="https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?w=500&q=80" alt="Wedges" loading="lazy"><div class="menu-card-img-overlay"></div></div>
+        <div class="menu-card-body">
+          <div class="menu-name">Potato Wedges</div>
+          <div class="menu-desc">Thick-cut seasoned wedges baked crispy, served with sour cream and sweet chilli dip.</div>
+          <div class="menu-footer"><span class="menu-price">Rs 200–260</span></div>
+        </div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-img"><img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=500&q=80" alt="Garlic Bread" loading="lazy"><div class="menu-card-img-overlay"></div></div>
+        <div class="menu-card-body">
+          <div class="menu-name">Cheesy Garlic Bread</div>
+          <div class="menu-desc">Toasted baguette with herb butter, roasted garlic, and melted mozzarella.</div>
+          <div class="menu-footer"><span class="menu-price">Rs 180–220</span></div>
+        </div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-img"><img src="https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?w=500&q=80" alt="Combo" loading="lazy"><div class="menu-card-img-overlay"></div></div>
+        <div class="menu-card-body">
+          <div class="menu-name">Snack Combo</div>
+          <div class="menu-desc">Fries, 3 chicken strips, a juice, and your choice of dip. The ultimate quick-break combo.</div>
+          <div class="menu-footer"><span class="menu-price">Rs 450–550</span><span class="menu-tag">Best Value</span></div>
+        </div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-img"><img src="https://images.unsplash.com/photo-1531749668029-2db88e4276c7?w=500&q=80" alt="Egg Roll" loading="lazy"><div class="menu-card-img-overlay"></div></div>
+        <div class="menu-card-body">
+          <div class="menu-name">Spicy Egg Roll</div>
+          <div class="menu-desc">Spiced egg filling in a crispy paratha roll with pickled chillies. Street snack elevated.</div>
+          <div class="menu-footer"><span class="menu-price">Rs 150–200</span><span class="menu-tag">Spicy 🌶</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- JUICE SECTION -->
+<section class="juice-section" id="juices">
+  <div class="reveal">
+    <p class="section-eyebrow">The Juice Bar</p>
+    <h2 class="section-title">Cold, fresh,<br>and <span class="accent">alive.</span></h2>
+  </div>
+  <img src="https://images.unsplash.com/photo-1610970881699-44a5587cabec?w=1400&q=80" alt="Juice Bar" class="juice-hero-img reveal" style="transition-delay:0.1s" loading="lazy">
+  <div class="juice-grid reveal" style="transition-delay:0.2s">
+    <div class="juice-card">
+      <div class="juice-card-img"><img src="https://images.unsplash.com/photo-1546173159-315724a31696?w=400&q=80" alt="Mango Lassi" loading="lazy"></div>
+      <div class="juice-card-info"><div class="juice-card-name">🥭 Mango Lassi</div><div class="juice-card-price">Rs 120–180</div></div>
+    </div>
+    <div class="juice-card">
+      <div class="juice-card-img"><img src="https://images.unsplash.com/photo-1553530666-ba11a90a0868?w=400&q=80" alt="Strawberry" loading="lazy"></div>
+      <div class="juice-card-info"><div class="juice-card-name">🍓 Strawberry Crush</div><div class="juice-card-price">Rs 150–200</div></div>
+    </div>
+    <div class="juice-card">
+      <div class="juice-card-img"><img src="https://images.unsplash.com/photo-1621506289937-a8e4df240d0b?w=400&q=80" alt="Orange Juice" loading="lazy"></div>
+      <div class="juice-card-info"><div class="juice-card-name">🍊 Fresh OJ</div><div class="juice-card-price">Rs 100–150</div></div>
+    </div>
+    <div class="juice-card">
+      <div class="juice-card-img"><img src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=400&q=80" alt="Lemon Mint" loading="lazy"></div>
+      <div class="juice-card-info"><div class="juice-card-name">🍋 Lemon Mint Cooler</div><div class="juice-card-price">Rs 80–120</div></div>
+    </div>
+    <div class="juice-card">
+      <div class="juice-card-img"><img src="https://images.unsplash.com/photo-1571506165871-ee72a35bc9d4?w=400&q=80" alt="Watermelon" loading="lazy"></div>
+      <div class="juice-card-info"><div class="juice-card-name">🍉 Watermelon Juice</div><div class="juice-card-price">Rs 100–140</div></div>
+    </div>
+    <div class="juice-card">
+      <div class="juice-card-img"><img src="https://images.unsplash.com/photo-1638176066666-ffb2f013c7dd?w=400&q=80" alt="Avocado Shake" loading="lazy"></div>
+      <div class="juice-card-info"><div class="juice-card-name">🥑 Avocado Shake</div><div class="juice-card-price">Rs 200–280</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews" style="background: var(--navy-light); max-width:100%; padding: 7rem 0;">
+  <div style="max-width:1200px; margin:0 auto; padding: 0 4rem;">
+    <div class="reveal">
+      <p class="section-eyebrow">Guest Reviews</p>
+      <h2 class="section-title">What people are<br><span class="accent">saying.</span></h2>
+    </div>
+    <div class="rating-overview reveal" style="transition-delay:0.1s">
+      <div style="text-align:center">
+        <div class="rating-num">3.7</div>
+        <div class="rating-stars">★★★★☆</div>
+        <div class="rating-count">13 Google Reviews</div>
+      </div>
+      <div class="rating-bars">
+        <div class="bar-row"><span class="bar-label">5</span><div class="bar-track"><div class="bar-fill" data-width="45%"></div></div><span style="font-size:0.72rem;color:#2A4060">45%</span></div>
+        <div class="bar-row"><span class="bar-label">4</span><div class="bar-track"><div class="bar-fill" data-width="25%"></div></div><span style="font-size:0.72rem;color:#2A4060">25%</span></div>
+        <div class="bar-row"><span class="bar-label">3</span><div class="bar-track"><div class="bar-fill" data-width="15%"></div></div><span style="font-size:0.72rem;color:#2A4060">15%</span></div>
+        <div class="bar-row"><span class="bar-label">2</span><div class="bar-track"><div class="bar-fill" data-width="8%"></div></div><span style="font-size:0.72rem;color:#2A4060">8%</span></div>
+        <div class="bar-row"><span class="bar-label">1</span><div class="bar-track"><div class="bar-fill" data-width="7%"></div></div><span style="font-size:0.72rem;color:#2A4060">7%</span></div>
+      </div>
+      <div style="font-size:0.85rem;color:#2A4060;max-width:220px;line-height:1.8;">Growing to 4★ — every review helps us improve our speed, portions and variety.</div>
+    </div>
+    <div class="reviews-grid reveal" style="transition-delay:0.2s">
+      <div class="review-card"><div class="stars">★★★★★</div><p class="review-text">"Best juice bar in Jamshoro — the mango lassi alone is worth the visit. Will definitely be back."</p><div class="reviewer"><div class="reviewer-dot">A</div><div><div>Ahmed K.</div><div class="reviewer-date">1 month ago</div></div></div></div>
+      <div class="review-card"><div class="stars">★★★★☆</div><p class="review-text">"Food was fresh and the zinger was properly crispy. Service could be faster but overall a solid experience."</p><div class="reviewer"><div class="reviewer-dot">S</div><div><div>Sara M.</div><div class="reviewer-date">3 weeks ago</div></div></div></div>
+      <div class="review-card"><div class="stars">★★★★★</div><p class="review-text">"Perfect place near Sindh University. The lemon mint cooler is incredibly refreshing after classes."</p><div class="reviewer"><div class="reviewer-dot">U</div><div><div>Usman A.</div><div class="reviewer-date">2 months ago</div></div></div></div>
+      <div class="review-card"><div class="stars">★★★☆☆</div><p class="review-text">"Decent food and the juice bar concept is unique for Jamshoro. Atmosphere can be improved."</p><div class="reviewer"><div class="reviewer-dot">F</div><div><div>Fatima S.</div><div class="reviewer-date">1 month ago</div></div></div></div>
+      <div class="review-card"><div class="stars">★★★★☆</div><p class="review-text">"Tried the shawarma and strawberry shake — both excellent. Nice spot for students. Affordable."</p><div class="reviewer"><div class="reviewer-dot">Z</div><div><div>Zain H.</div><div class="reviewer-date">3 months ago</div></div></div></div>
+      <div class="review-card"><div class="stars">★★★★★</div><p class="review-text">"The fresh OJ is genuinely pressed — not bottled. Love this about Legacy. Clean, friendly, good vibes."</p><div class="reviewer"><div class="reviewer-dot">R</div><div><div>Raheela N.</div><div class="reviewer-date">2 weeks ago</div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-section">
+  <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1600&q=80" alt="Food" class="cta-bg-img" loading="lazy">
+  <div class="cta-content reveal">
+    <h2 class="cta-title">Taste the<br><span class="accent">Legacy.</span></h2>
+    <p class="cta-sub">Fast Food · Fresh Juices · Rs 500–1,000 per person · Phase II Jamshoro</p>
+    <a href="#location" class="btn-primary" style="font-size:1rem; padding:1rem 2.5rem;">Find Us →</a>
+  </div>
+</div>
+
+<!-- LOCATION -->
+<section id="location">
+  <div class="reveal">
+    <p class="section-eyebrow">Find Us</p>
+    <h2 class="section-title">Right in the heart of<br><span class="accent">Phase II.</span></h2>
+  </div>
+  <div class="location-card reveal" style="transition-delay:0.1s">
+    <div class="location-info">
+      <h3>Legacy Fast Food &amp; Juice Bar</h3>
+      <div class="location-detail"><span class="loc-icon">📍</span><p><strong>Address</strong><br>C76J+9MX, Phase – II<br>Sindh University Housing Society<br>Jamshoro, Sindh</p></div>
+      <div class="location-detail"><span class="loc-icon">🕐</span><p><strong>Hours</strong><br>Open daily · Afternoon through late night<br>Best time: evenings after 5 PM</p></div>
+      <div class="location-detail"><span class="loc-icon">💰</span><p><strong>Price Range</strong><br>Rs 500–1,000 per person · Juices from Rs 80</p></div>
+      <div class="location-detail"><span class="loc-icon">📞</span><p><strong>Phone</strong><br>Not listed yet — visit us or add on Google Maps</p></div>
+    </div>
+    <a href="https://maps.google.com/?q=C76J+9MX,+Phase+II+Sindh+University+Housing+Society+Jamshoro" target="_blank" class="map-placeholder">
+      <div class="map-pin">📍</div>
+      <span class="map-label">Open in Google Maps</span>
+      <span class="map-addr">C76J+9MX · Phase II, Jamshoro</span>
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Legacy <span>Fast Food &amp; Juice Bar</span></div>
+  <div class="footer-copy">Phase II Jamshoro · Google Rating 3.7 ★ · Rs 500–1,000</div>
+  <div class="footer-social">
+    <a href="#">Instagram</a>
+    <a href="#">Facebook</a>
+    <a href="https://maps.google.com/?q=C76J+9MX,+Phase+II+Sindh+University+Housing+Society+Jamshoro" target="_blank">Google Maps</a>
+  </div>
+</footer>
+
+<script>
+// 3D CANVAS
+(function() {
+  const canvas = document.getElementById('hero-canvas');
+  const ctx = canvas.getContext('2d');
+  let W, H;
+  function resize() { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
+  resize(); window.addEventListener('resize', resize);
+
+  const nodes = [];
+  function buildNet() {
+    nodes.length = 0;
+    const cols = Math.ceil(W / 90) + 2, rows = Math.ceil(H / 80) + 2;
+    for (let r = 0; r < rows; r++)
+      for (let c = 0; c < cols; c++)
+        nodes.push({ x: c*90+(r%2===0?0:45)-45, y: r*75-40, ox: c*90+(r%2===0?0:45)-45, oy: r*75-40, pulse: Math.random()*Math.PI*2 });
+  }
+  buildNet(); window.addEventListener('resize', buildNet);
+
+  class Particle {
+    constructor() { this.reset(); }
+    reset() { this.x=Math.random()*W; this.y=H+10; this.vy=-(Math.random()*0.6+0.2); this.vx=(Math.random()-0.5)*0.3; this.r=Math.random()*2+0.5; this.opacity=Math.random()*0.4+0.1; this.life=0; this.maxLife=Math.random()*200+100; this.col=['26,107,204','0,194,255','125,211,252'][Math.floor(Math.random()*3)]; }
+    update() { this.x+=this.vx; this.y+=this.vy; this.life++; if(this.life>this.maxLife||this.y<-20) this.reset(); }
+    draw() { const f=this.life<30?this.life/30:this.life>this.maxLife*0.7?(this.maxLife-this.life)/(this.maxLife*0.3):1; ctx.save(); ctx.globalAlpha=this.opacity*f; ctx.beginPath(); ctx.arc(this.x,this.y,this.r,0,Math.PI*2); ctx.fillStyle=`rgb(${this.col})`; ctx.fill(); ctx.restore(); }
+  }
+  const particles = [];
+  for(let i=0;i<60;i++){const p=new Particle();p.life=Math.random()*p.maxLife;p.y=Math.random()*H;particles.push(p);}
+
+  let mouse={x:W/2,y:H/2};
+  document.addEventListener('mousemove',e=>{mouse.x=e.clientX;mouse.y=e.clientY;});
+
+  function loop() {
+    ctx.clearRect(0,0,W,H);
+    ctx.fillStyle='#040D1A'; ctx.fillRect(0,0,W,H);
+    const cols=Math.ceil(W/90)+2, rows=Math.ceil(H/80)+2;
+    nodes.forEach((n,i)=>{
+      n.pulse+=0.018;
+      n.x=n.ox+Math.sin(n.pulse)*4;
+      n.y=n.oy+Math.cos(n.pulse*0.7)*3;
+      const dx=n.x-mouse.x,dy=n.y-mouse.y,dist=Math.sqrt(dx*dx+dy*dy);
+      if(dist<120){const f=(120-dist)/120*15;n.x+=dx/dist*f;n.y+=dy/dist*f;}
+      const r=Math.floor(i/cols),c=i%cols;
+      [[0,1],[1,0]].forEach(([dr,dc])=>{
+        const nr=r+dr,nc=c+dc;
+        if(nr<rows&&nc>=0&&nc<cols){
+          const ni=nr*cols+nc;
+          if(ni<nodes.length){
+            const nb=nodes[ni],edx=n.x-mouse.x,edy=n.y-mouse.y,ed=Math.sqrt(edx*edx+edy*edy);
+            const a=Math.max(0,0.07-ed/7000);
+            ctx.save();ctx.strokeStyle=`rgba(0,194,255,${a})`;ctx.lineWidth=0.5;ctx.beginPath();ctx.moveTo(n.x,n.y);ctx.lineTo(nb.x,nb.y);ctx.stroke();ctx.restore();
+          }
+        }
+      });
+      const nd=Math.sqrt((n.x-mouse.x)**2+(n.y-mouse.y)**2);
+      const na=Math.max(0.015,0.12-nd/3500);
+      ctx.save();ctx.globalAlpha=na;ctx.beginPath();ctx.arc(n.x,n.y,1.5,0,Math.PI*2);ctx.fillStyle='rgb(0,194,255)';ctx.fill();ctx.restore();
+    });
+    const mg=ctx.createRadialGradient(mouse.x,mouse.y,0,mouse.x,mouse.y,280);
+    mg.addColorStop(0,'rgba(26,107,204,0.1)');mg.addColorStop(1,'rgba(26,107,204,0)');
+    ctx.fillStyle=mg;ctx.fillRect(0,0,W,H);
+    particles.forEach(p=>{p.update();p.draw();});
+    const vg=ctx.createRadialGradient(W/2,H/2,H*0.1,W/2,H/2,H*0.9);
+    vg.addColorStop(0,'rgba(4,13,26,0)');vg.addColorStop(1,'rgba(4,13,26,0.88)');
+    ctx.fillStyle=vg;ctx.fillRect(0,0,W,H);
+    requestAnimationFrame(loop);
+  }
+  loop();
+})();
+
+// MENU TABS
+function switchTab(tab, el) {
+  document.querySelectorAll('.menu-section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.menu-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('tab-'+tab).classList.add('active');
+  el.classList.add('active');
+}
+
+// SCROLL REVEAL
+const obs = new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');}),{threshold:0.1,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+// BAR ANIMATION
+const barObs = new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.querySelectorAll('.bar-fill').forEach(b=>b.style.width=b.dataset.width);}),{threshold:0.3});
+const ratingEl=document.querySelector('.rating-overview');
+if(ratingEl){document.querySelectorAll('.bar-fill').forEach(b=>b.style.width='0%');barObs.observe(ratingEl);}
+
+// NAV SCROLL
+window.addEventListener('scroll',()=>{
+  const nav=document.getElementById('navbar');
+  if(window.scrollY>60){nav.style.background='rgba(3,9,18,0.95)';nav.style.borderBottomColor='rgba(0,194,255,0.18)';}
+  else{nav.style.background='rgba(4,13,26,0.85)';nav.style.borderBottomColor='rgba(0,194,255,0.1)';}
+});
+
+// FEAT CARD TILT
+document.querySelectorAll('.feat-card').forEach(card=>{
+  card.addEventListener('mousemove',e=>{
+    const r=card.getBoundingClientRect();
+    const dx=(e.clientX-r.left-r.width/2)/(r.width/2),dy=(e.clientY-r.top-r.height/2)/(r.height/2);
+    card.style.transform=`translateY(-5px) rotateY(${dx*7}deg) rotateX(${-dy*5}deg)`;
+  });
+  card.addEventListener('mouseleave',()=>card.style.transform='');
+});
+</script>
+</body>
+</html>
